@@ -239,8 +239,8 @@
     <p class="lede">Satu tempat untuk melihat 51 mata pelajaran Pilihan Vokasi/Kekhususan pada Tes Kemampuan Akademik (TKA), lengkap dengan pasangan mata pelajaran akademik pendukung dan gambaran program studi kuliah yang relevan. Cari mapelmu, atau telusuri berdasarkan rumpun keahlian.</p>
     <div class="hero-stats">
       <div class="hero-stat"><b>51</b><span>Pilihan Vokasi</span></div>
-      <div class="hero-stat"><b>3</b><span>Rumpun Soal Matematika</span></div>
-      <div class="hero-stat"><b>1</b><span>Dipilih per siswa</span></div>
+      <div class="hero-stat"><b>19</b><span>Mapel Akademik</span></div>
+      <div class="hero-stat"><b>2</b><span>Mapel Dipilih Total</span></div>
     </div>
   </div>
 </header>
@@ -264,6 +264,9 @@
     </div>
     <div class="warn-box" style="margin-top:16px;">
       <b>ℹ️ Kombinasi "Vokasi + Akademik" di setiap kartu adalah contoh pasangan yang selaras</b> (bukan aturan wajib) — untuk siswa yang memang ingin memilih mapel vokasi sesuai jurusannya. Siswa tetap bebas memilih 2 mapel akademik saja tanpa mapel vokasi sama sekali. Sumber: pernyataan resmi Pusmendik Kemendikdasmen, Kick Off Pendataan TKA 2026 (2 Agustus 2026).
+    </div>
+    <div class="warn-box" style="margin-top:10px;background:var(--teal-soft);border-color:transparent;color:#1D4A41;">
+      <b>💡 Tiap kartu sekarang menampilkan 2 opsi kombinasi.</b> Opsi A memasangkan mapel vokasi dengan mapel akademik yang paling relevan (mis. Fisika, Kimia, Biologi) — tapi mapel ini tidak selalu diajarkan di semua SMK. Opsi B memasangkan mapel vokasi dengan <b>PKK</b>, yang hampir selalu ada di kurikulum SMK apa pun jurusannya, sehingga lebih aman dipilih kalau mapel akademik terkait memang tidak diajarkan di sekolahmu.
     </div>
   </div>
 </div>
@@ -295,6 +298,7 @@
       <p><b>Tidak ada kewajiban mengambil mapel vokasi.</b> Ditegaskan langsung oleh Dr. Handaru Catu Bagus (Kabid Pengembangan dan Fasilitasi Pelaksanaan Asesmen, Pusmendik Kemendikdasmen) pada Kick Off Pendataan TKA 2026 (2 Agustus 2026): siswa boleh memilih 2 mapel akademik biasa saja — misalnya PKK dan PPKn — tanpa mapel vokasi sama sekali, disesuaikan dengan rencana karier dan nilai rapornya.</p>
       <p><b>Kalau siswa memilih mengambil mapel vokasi</b>, mapel itu wajib sesuai dengan jurusan/program keahlian yang ditempuh siswa di sekolahnya sendiri — tidak bisa memilih mapel vokasi dari jurusan lain. Contoh: siswa jurusan Teknik Komputer dan Jaringan hanya bisa memilih mapel vokasi bidang itu, bukan mapel vokasi Kuliner atau Perhotelan.</p>
       <p>Pasangan "Mapel Vokasi + Pilihan Akademik" pada tiap kartu di halaman ini adalah <b>contoh kombinasi yang selaras dengan minat prodi kuliah</b>, bukan aturan wajib dari Kemendikdasmen.</p>
+      <p><b>Kenapa ada Opsi A dan Opsi B di tiap kartu?</b> Mapel akademik seperti Fisika, Kimia, atau Biologi tidak selalu diajarkan di semua SMK — tergantung kurikulum dan rumpun keahlian sekolah masing-masing. Sebaliknya, <b>PKK (Produk/Projek Kreatif dan Kewirausahaan)</b> hampir selalu ada di rapor siswa SMK apa pun jurusannya. Karena TKA berfungsi sebagai validator nilai rapor, memilih mapel yang belum pernah dipelajari berisiko nilainya tidak bisa divalidasi. PKK ditampilkan sebagai alternatif yang lebih aman dipilih kalau mapel akademik terkait memang tidak ada di sekolahmu — cek dulu ke wali kelas atau guru BK.</p>
       <p style="margin-top:14px;"><b>Sumber:</b> detikEdu, 3 Agustus 2026, "Serba-serbi TKA SMK 2026: Daftar Mapel sampai Ketentuan Saat PKL", mengutip pernyataan resmi Pusmendik Kemendikdasmen pada Kick Off Pendataan TKA 2026.</p>
     </div>
   </details>
@@ -448,7 +452,8 @@ function cardHTML(item){
       <div class="card-tags">
         <span class="mini-tag" style="background:${c.bg};color:${c.fg}">${item.rumpun}</span>
       </div>
-      <div class="combo-line"><b>Contoh kombinasi selaras:</b> ${item.mapel} + ${item.akademik}</div>
+      <div class="combo-line"><b>Opsi A (kalau ${item.akademik} diajarkan):</b> ${item.mapel} + ${item.akademik}</div>
+      <div class="combo-line" style="border-style:solid;background:var(--teal-soft);border-color:transparent;"><b>Opsi B (alternatif umum):</b> ${item.mapel} + PKK</div>
       ${item.disesuaikan ? '<div class="warn-badge">⚠ Pendukung disesuaikan</div>' : ''}
       <div class="prodi-preview">🎓 ${rekPreview}</div>
     </article>
@@ -491,8 +496,14 @@ function openSheet(no){
     </div>
 
     <div class="detail-row">
-      <div class="k">Contoh kombinasi 2 mapel pilihan yang selaras (bukan wajib)</div>
-      <div class="combo-box"><b>${item.mapel}</b> &nbsp;+&nbsp; <b>${item.akademik}</b></div>
+      <div class="k">Pilihan kombinasi 2 mapel (bukan wajib — pilih salah satu)</div>
+      <div class="combo-box"><b>Opsi A —</b> ${item.mapel} + <b>${item.akademik}</b>
+        <div style="font-size:12.5px;color:#6E4A11;margin-top:4px;">Pilih ini kalau ${item.akademik} memang diajarkan dan ada di rapormu.</div>
+      </div>
+      <div class="combo-box" style="background:var(--teal-soft);border-color:transparent;color:#1D4A41;margin-top:10px;">
+        <b>Opsi B —</b> ${item.mapel} + <b>PKK (Produk/Projek Kreatif dan Kewirausahaan)</b>
+        <div style="font-size:12.5px;color:#2E6E62;margin-top:4px;">Alternatif paling aman — PKK hampir selalu ada di rapor SMK apa pun jurusannya, sementara mapel akademik seperti Fisika, Kimia, atau Biologi belum tentu diajarkan di sekolahmu.</div>
+      </div>
       <div class="v" style="font-size:12.5px;color:#8A8266;margin-top:8px;">Siswa SMK bebas memilih 2 mapel akademik saja tanpa mapel vokasi. Jika memilih mapel vokasi, harus sesuai jurusan sendiri di sekolah.</div>
       ${item.disesuaikan ? `<div class="warn-box"><b>⚠ Catatan penting:</b> Kepmendikdasmen 102/M/2025 sebenarnya menetapkan <b>Seni Budaya</b> sebagai mapel pendukung untuk kelompok prodi Seni/Desain. Tapi Seni Budaya <b>tidak termasuk</b> dalam 19 mata pelajaran pilihan akademik yang tersedia di TKA — sehingga tidak bisa benar-benar dipilih siswa. ${item.akademik} ditampilkan sebagai alternatif terdekat dari daftar TKA yang resmi, bukan mapel pendukung resmi versi Kepmen. Konsultasikan ke guru BK sebelum menetapkan pilihan.</div>` : ''}
     </div>
