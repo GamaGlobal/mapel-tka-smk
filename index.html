@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peta 51 Pilihan Vokasi TKA SMK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1C2333;
+    --paper:#F6F3EC;
+    --paper-2:#EFEADC;
+    --card:#FFFFFF;
+    --gold:#C98A2C;
+    --gold-soft:#F4E3C4;
+    --teal:#2E6E62;
+    --teal-soft:#DCEBE6;
+    --rust:#B24A3A;
+    --rust-soft:#F3DAD4;
+    --line:#DFD8C6;
+    --shadow: 0 1px 2px rgba(28,35,51,0.06), 0 8px 20px -12px rgba(28,35,51,0.18);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Space Grotesk',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;}
+
+  /* ---------- Header / Hero ---------- */
+  header.hero{
+    position:relative;
+    padding:56px 20px 40px;
+    background:
+      radial-gradient(1200px 400px at 85% -10%, rgba(201,138,44,0.16), transparent 60%),
+      linear-gradient(180deg, var(--ink) 0%, #232C42 100%);
+    color:#F3EEE0;
+    overflow:hidden;
+  }
+  .hero-inner{max-width:980px;margin:0 auto;position:relative;z-index:2;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--gold-soft); background:rgba(201,138,44,0.16);
+    border:1px solid rgba(201,138,44,0.4);
+    padding:6px 12px; border-radius:999px; font-weight:600;
+  }
+  header.hero h1{
+    font-size:clamp(30px,5vw,46px);
+    line-height:1.08;
+    margin:18px 0 14px;
+    font-weight:600;
+    max-width:14ch;
+  }
+  header.hero p.lede{
+    font-size:16px; line-height:1.65; max-width:62ch; color:#D8D2C0;
+    margin:0 0 26px;
+  }
+  .hero-stats{display:flex; flex-wrap:wrap; gap:10px 28px; margin-top:8px;}
+  .hero-stat{min-width:96px;}
+  .hero-stat b{display:block; font-family:'Fraunces',serif; font-size:26px; color:#F6F3EC;}
+  .hero-stat span{font-size:12px; color:#B9B29C; letter-spacing:.02em;}
+
+  /* subtle compass/map motif */
+  .compass{
+    position:absolute; right:-60px; top:-60px; width:340px; height:340px;
+    border-radius:50%; border:1px solid rgba(201,138,44,0.28);
+    z-index:1;
+  }
+  .compass::before, .compass::after{
+    content:""; position:absolute; border-radius:50%; border:1px solid rgba(201,138,44,0.16);
+  }
+  .compass::before{ inset:40px; }
+  .compass::after{ inset:90px; }
+
+  /* ---------- Intro / how to read ---------- */
+  .intro{
+    max-width:980px; margin:-26px auto 0; padding:0 20px 8px; position:relative; z-index:3;
+  }
+  .intro-card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:22px 22px 20px; box-shadow:var(--shadow);
+  }
+  .intro-card h2{font-size:19px; margin:0 0 12px; font-weight:600;}
+  .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:6px;}
+  .step{padding:14px 14px 12px; background:var(--paper); border-radius:12px; border:1px solid var(--line);}
+  .step .tag{
+    display:inline-block; font-size:11px; font-weight:700; letter-spacing:.06em;
+    padding:2px 8px; border-radius:6px; margin-bottom:8px;
+  }
+  .step p{margin:0; font-size:13.5px; line-height:1.55; color:#4A4433;}
+  .tag.wajib{background:var(--rust-soft); color:var(--rust);}
+  .tag.vokasi{background:var(--gold-soft); color:#8A5D14;}
+  .tag.akademik{background:var(--teal-soft); color:var(--teal);}
+
+  /* ---------- Controls ---------- */
+  .controls{
+    max-width:980px; margin:26px auto 0; padding:0 20px;
+    position:sticky; top:0; z-index:10;
+  }
+  .controls-inner{
+    background:rgba(246,243,236,0.92); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:14px; padding:14px 16px;
+    box-shadow:var(--shadow);
+  }
+  .search-row{display:flex; gap:10px; align-items:center;}
+  .search-row input{
+    flex:1; border:1px solid var(--line); background:var(--card);
+    border-radius:10px; padding:11px 14px 11px 38px; font-size:14.5px;
+    font-family:inherit; color:var(--ink);
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23847A62' stroke-width='2'><circle cx='6.5' cy='6.5' r='5.2'/><line x1='10.3' y1='10.3' x2='14.5' y2='14.5'/></svg>");
+    background-repeat:no-repeat; background-position:12px center;
+  }
+  .search-row input:focus{outline:2px solid var(--gold); outline-offset:1px;}
+  .count-pill{
+    font-size:12.5px; color:#6B6350; white-space:nowrap; font-weight:600;
+    background:var(--paper-2); padding:9px 12px; border-radius:10px; border:1px solid var(--line);
+  }
+  .filter-label{font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:#8A8266; margin:14px 0 8px; font-weight:700;}
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-size:12.5px; font-weight:600; padding:7px 13px; border-radius:999px;
+    border:1px solid var(--line); background:var(--card); color:#4A4433;
+    cursor:pointer; transition:all .15s ease; user-select:none;
+  }
+  .chip:hover{border-color:var(--gold);}
+  .chip.active{background:var(--ink); color:#F6F3EC; border-color:var(--ink);}
+  .chip .dot{display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:6px; vertical-align:middle;}
+
+  /* ---------- Grid ---------- */
+  main{max-width:980px; margin:0 auto; padding:26px 20px 80px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px;}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:16px 16px 14px; box-shadow:var(--shadow); cursor:pointer;
+    transition:transform .14s ease, box-shadow .14s ease;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .card:hover{transform:translateY(-2px);}
+  .card:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+  .card-top{display:flex; align-items:flex-start; gap:10px;}
+  .no-badge{
+    flex:none; width:30px; height:30px; border-radius:9px; background:var(--paper-2);
+    display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:700; color:#7A7256;
+    font-family:'Fraunces',serif;
+  }
+  .card h3{font-size:16px; margin:0; line-height:1.3; font-weight:600;}
+  .card-tags{display:flex; flex-wrap:wrap; gap:6px;}
+  .mini-tag{font-size:11px; padding:3px 8px; border-radius:6px; font-weight:600; white-space:nowrap;}
+  .combo-line{
+    font-size:12.5px; color:#6B6350; background:var(--paper); border:1px dashed var(--line);
+    border-radius:8px; padding:7px 10px; line-height:1.5;
+  }
+  .combo-line b{color:var(--ink);}
+  .warn-badge{
+    display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700;
+    color:#8A4B12; background:#FCE9CE; border:1px solid #EFC48C; border-radius:6px;
+    padding:3px 8px; width:fit-content;
+  }
+  .warn-box{
+    background:#FCE9CE; border:1px solid #EFC48C; border-radius:10px; padding:12px 14px;
+    font-size:13.5px; color:#7A430F; line-height:1.65; margin-top:6px;
+  }
+  .prodi-preview{font-size:12.5px; color:#8A8266; line-height:1.5;}
+
+  .empty-state{
+    text-align:center; padding:60px 20px; color:#8A8266;
+  }
+  .empty-state .glyph{font-size:34px; margin-bottom:10px; opacity:.6;}
+
+  /* ---------- Detail panel (expanded card overlay) ---------- */
+  .backdrop{
+    position:fixed; inset:0; background:rgba(28,35,51,0.5); z-index:50;
+    display:none; align-items:flex-end; justify-content:center;
+  }
+  .backdrop.open{display:flex;}
+  .sheet{
+    background:var(--paper); width:100%; max-width:640px; border-radius:20px 20px 0 0;
+    max-height:88vh; overflow-y:auto; padding:24px 22px 30px;
+    box-shadow:0 -10px 40px rgba(0,0,0,0.3);
+    animation:slideUp .22s ease;
+  }
+  @media (min-width:680px){
+    .backdrop{align-items:center;}
+    .sheet{border-radius:18px; max-height:82vh;}
+  }
+  @keyframes slideUp{from{transform:translateY(24px); opacity:0;} to{transform:translateY(0); opacity:1;}}
+  .sheet-close{
+    float:right; background:var(--paper-2); border:1px solid var(--line); border-radius:8px;
+    width:32px; height:32px; font-size:16px; cursor:pointer; color:var(--ink);
+  }
+  .sheet h2{font-size:22px; margin:2px 0 4px; font-weight:600; max-width:80%;}
+  .sheet .sub{font-size:13px; color:#8A8266; margin-bottom:18px;}
+  .detail-row{margin-bottom:16px;}
+  .detail-row .k{font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:#8A8266; font-weight:700; margin-bottom:6px;}
+  .detail-row .v{font-size:14.5px; line-height:1.6;}
+  .prodi-chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:4px;}
+  .prodi-chip{background:var(--teal-soft); color:var(--teal); font-size:12.5px; font-weight:600; padding:5px 11px; border-radius:8px;}
+  .combo-box{
+    background:var(--gold-soft); border:1px solid rgba(201,138,44,0.35); border-radius:10px;
+    padding:12px 14px; font-size:14px; color:#6E4A11; line-height:1.6;
+  }
+
+  /* ---------- Notes / footer ---------- */
+  .notes{max-width:980px; margin:10px auto 0; padding:0 20px;}
+  details.note-card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:16px 18px; box-shadow:var(--shadow); margin-bottom:14px;
+  }
+  details.note-card summary{
+    cursor:pointer; font-weight:600; font-size:14.5px; list-style:none; display:flex; align-items:center; gap:8px;
+  }
+  details.note-card summary::-webkit-details-marker{display:none;}
+  details.note-card summary::before{content:"+"; font-family:'Fraunces',serif; font-size:18px; color:var(--gold); width:16px;}
+  details.note-card[open] summary::before{content:"–";}
+  .note-body{font-size:13.5px; line-height:1.75; color:#4A4433; margin-top:12px;}
+  .note-body p{margin:0 0 10px;}
+  .note-body a{color:var(--teal); text-decoration:underline;}
+  footer{max-width:980px; margin:0 auto; padding:8px 20px 40px; font-size:12px; color:#9A947F; line-height:1.7;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="compass" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <span class="eyebrow">Panduan TKA SMK/MAK · Kemendikdasmen</span>
+    <h1>Peta 51 Pilihan Vokasi TKA SMK</h1>
+    <p class="lede">Satu tempat untuk melihat 51 mata pelajaran Pilihan Vokasi/Kekhususan pada Tes Kemampuan Akademik (TKA), lengkap dengan pasangan mata pelajaran akademik pendukung dan gambaran program studi kuliah yang relevan. Cari mapelmu, atau telusuri berdasarkan rumpun keahlian.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>51</b><span>Pilihan Vokasi</span></div>
+      <div class="hero-stat"><b>3</b><span>Rumpun Soal Matematika</span></div>
+      <div class="hero-stat"><b>1</b><span>Dipilih per siswa</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="intro">
+  <div class="intro-card">
+    <h2>Bagaimana cara membaca ini?</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="tag wajib">3 Wajib</span>
+        <p>Bahasa Indonesia, Matematika, dan Bahasa Inggris. Soal Matematika disesuaikan dengan rumpun keahlian siswa.</p>
+      </div>
+      <div class="step">
+        <span class="tag akademik">2 Pilihan — Bebas</span>
+        <p>Siswa SMK memilih <b>2 mapel</b> dari gabungan 19 mapel akademik + 51 mapel vokasi. <b>Tidak wajib</b> ambil mapel vokasi — boleh pilih 2 mapel akademik saja.</p>
+      </div>
+      <div class="step">
+        <span class="tag vokasi">Kalau Ambil Vokasi</span>
+        <p>Mapel vokasi yang dipilih <b>harus sesuai jurusan/program keahlian siswa sendiri</b> — tidak bisa pilih vokasi dari jurusan lain.</p>
+      </div>
+    </div>
+    <div class="warn-box" style="margin-top:16px;">
+      <b>ℹ️ Kombinasi "Vokasi + Akademik" di setiap kartu adalah contoh pasangan yang selaras</b> (bukan aturan wajib) — untuk siswa yang memang ingin memilih mapel vokasi sesuai jurusannya. Siswa tetap bebas memilih 2 mapel akademik saja tanpa mapel vokasi sama sekali. Sumber: pernyataan resmi Pusmendik Kemendikdasmen, Kick Off Pendataan TKA 2026 (2 Agustus 2026).
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <div class="controls-inner">
+    <div class="search-row">
+      <input id="searchInput" type="text" placeholder="Cari mapel vokasi, kelompok prodi, atau prodi kuliah…" autocomplete="off">
+      <span class="count-pill" id="countPill">51 mapel</span>
+    </div>
+    <div class="filter-label">Filter rumpun soal matematika</div>
+    <div class="chips" id="chipRow"></div>
+  </div>
+</div>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty-state" id="emptyState" style="display:none;">
+    <div class="glyph">🔍</div>
+    <div>Tidak ada mapel yang cocok. Coba kata kunci lain.</div>
+  </div>
+</main>
+
+<div class="notes">
+  <details class="note-card" open>
+    <summary>Teknis pemilihan mapel untuk siswa SMK</summary>
+    <div class="note-body">
+      <p><b>Siswa SMK memilih tepat 2 mapel pilihan</b> dari gabungan 19 mapel akademik (termasuk PKK sebagai salah satu dari 19 itu) dan 51 mapel vokasi — total 70 pilihan.</p>
+      <p><b>Tidak ada kewajiban mengambil mapel vokasi.</b> Ditegaskan langsung oleh Dr. Handaru Catu Bagus (Kabid Pengembangan dan Fasilitasi Pelaksanaan Asesmen, Pusmendik Kemendikdasmen) pada Kick Off Pendataan TKA 2026 (2 Agustus 2026): siswa boleh memilih 2 mapel akademik biasa saja — misalnya PKK dan PPKn — tanpa mapel vokasi sama sekali, disesuaikan dengan rencana karier dan nilai rapornya.</p>
+      <p><b>Kalau siswa memilih mengambil mapel vokasi</b>, mapel itu wajib sesuai dengan jurusan/program keahlian yang ditempuh siswa di sekolahnya sendiri — tidak bisa memilih mapel vokasi dari jurusan lain. Contoh: siswa jurusan Teknik Komputer dan Jaringan hanya bisa memilih mapel vokasi bidang itu, bukan mapel vokasi Kuliner atau Perhotelan.</p>
+      <p>Pasangan "Mapel Vokasi + Pilihan Akademik" pada tiap kartu di halaman ini adalah <b>contoh kombinasi yang selaras dengan minat prodi kuliah</b>, bukan aturan wajib dari Kemendikdasmen.</p>
+      <p style="margin-top:14px;"><b>Sumber:</b> detikEdu, 3 Agustus 2026, "Serba-serbi TKA SMK 2026: Daftar Mapel sampai Ketentuan Saat PKL", mengutip pernyataan resmi Pusmendik Kemendikdasmen pada Kick Off Pendataan TKA 2026.</p>
+    </div>
+  </details>
+
+  <details class="note-card">
+    <summary>Kenapa 6 mapel bertanda "Pendukung disesuaikan"?</summary>
+    <div class="note-body">
+      <p>19 mata pelajaran pilihan akademik yang benar-benar tersedia di TKA adalah Matematika Tingkat Lanjut, Bahasa Indonesia Tingkat Lanjut, Bahasa Inggris Tingkat Lanjut, Fisika, Kimia, Biologi, PPKn, Ekonomi, Geografi, Sosiologi, Sejarah, Antropologi, Bahasa Prancis/Jerman/Jepang/Mandarin/Korea/Arab, dan PKK.</p>
+      <p>"Seni Budaya" — meski ditetapkan Kepmendikdasmen 102/M/2025 sebagai mapel pendukung untuk kelompok prodi Seni — tidak ada dalam daftar 19 itu, sehingga 6 mapel vokasi terkait seni/desain (Animasi, Busana, Desain dan Produksi Kriya, Desain Komunikasi Visual, Seni Pertunjukan, Seni Rupa) di halaman ini ditandai dan dipasangkan dengan Antropologi sebagai alternatif terdekat yang memang ada di daftar TKA.</p>
+    </div>
+  </details>
+
+  <details class="note-card">
+    <summary>Catatan &amp; sumber resmi lainnya</summary>
+    <div class="note-body">
+      <p><b>Daftar 51 mapel vokasi</b> bersumber resmi dari Kemendikdasmen, dipublikasikan Pusmendik (pusmendik.kemendikdasmen.go.id/tka), dikutip artikel Langit7.id 27 Juli 2026.</p>
+      <p><b>Kolom "Pilihan Akademik Pendukung"</b> adalah saran, dipetakan dari lampiran resmi Kepmendikdasmen 102/M/2025 tentang Mata Pelajaran Pendukung Program Studi — karena Kepmen tersebut mengatur per kelompok program studi, bukan per mapel vokasi SMK. Cocokkan kembali dengan program studi spesifik incaranmu di lampiran resmi atau laman SNPMB — jangan jadikan patokan mutlak.</p>
+      <p>Cek definisi dan contoh soal tiap mapel vokasi langsung di situs resmi: <a href="https://pusmendik.kemendikdasmen.go.id/tka" target="_blank" rel="noopener">pusmendik.kemendikdasmen.go.id/tka</a></p>
+      <p style="margin-top:14px;"><b>Rujukan lengkap:</b></p>
+      <p>• Pusmendik Kemendikdasmen — halaman resmi TKA (daftar mapel wajib &amp; pilihan, definisi, contoh soal per mapel).</p>
+      <p>• Langit7.id, 27 Juli 2026, "Khusus Murid SMK, Ini 51 Mata Pelajaran Program Keahlian Vokasi yang Ada di TKA" — sumber daftar 51 mapel Pilihan Vokasi/Kekhususan.</p>
+      <p>• Kepmendikdasmen No. 102/M/2025 tentang Mata Pelajaran Pendukung Program Studi dalam SNBP (berlaku 29 Juli 2025) — acuan pemilihan Pilihan Akademik Pendukung.</p>
+      <p>• Peraturan Kepala BSKAP No. 045/H/AN/2025 tentang Asesmen TKA, berlaku mulai 14 Juli 2026.</p>
+      <p><b>Penting:</b> verifikasi ulang ke situs resmi Pusmendik &amp; SNPMB sebelum mendaftar TKA, terutama untuk kecocokan mapel dengan program studi tujuan spesifik.</p>
+    </div>
+  </details>
+</div>
+
+<footer>Disusun untuk memudahkan siswa, orang tua, dan guru BK membaca daftar resmi 51 Pilihan Vokasi TKA SMK. Bukan dokumen resmi pengganti sumber Kemendikdasmen/Pusmendik.</footer>
+
+<div class="backdrop" id="backdrop">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+const DATA = [
+{no:1, mapel:"Agribisnis Perikanan", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Ilmu atau Sains Perikanan", akademik:"Biologi", rekomendasi:["Perikanan dan Kelautan","Budidaya Perairan","Agribisnis"]},
+{no:2, mapel:"Agribisnis Tanaman", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Ilmu dan Sains Pertanian", akademik:"Biologi", rekomendasi:["Agroteknologi","Agribisnis"]},
+{no:3, mapel:"Agribisnis Ternak", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Peternakan", akademik:"Biologi", rekomendasi:["Peternakan","Kedokteran Hewan"]},
+{no:4, mapel:"Agroteknologi Pengolahan Hasil Pertanian", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Teknologi Pangan/Hasil Pertanian-Peternakan-Perikanan", akademik:"Kimia", rekomendasi:["Teknologi Pangan","Teknologi Industri Pertanian"]},
+{no:5, mapel:"Akuntansi dan Keuangan Lembaga", rumpun:"Akuntansi, Bisnis, Manajemen & Ekonomi", prodiAcuan:"Ilmu atau Sains Akuntansi", akademik:"Ekonomi", rekomendasi:["Akuntansi","Ekonomi Pembangunan"]},
+{no:6, mapel:"Animasi", rumpun:"Seni, Pariwisata & Pekerjaan Sosial", prodiAcuan:"Desain", akademik:"Antropologi", disesuaikan:true, rekomendasi:["Animasi","Desain Komunikasi Visual"]},
+{no:7, mapel:"Broadcasting dan Perfilman", rumpun:"Seni, Pariwisata & Pekerjaan Sosial", prodiAcuan:"Ilmu atau Sains Komunikasi", akademik:"Sosiologi", rekomendasi:["Ilmu Komunikasi","Film dan Televisi"]},
+{no:8, mapel:"Busana", rumpun:"Seni, Pariwisata & Pekerjaan Sosial", prodiAcuan:"Desain", akademik:"Antropologi", disesuaikan:true, rekomendasi:["Desain Mode","Tata Busana","Kriya Tekstil"]},
+{no:9, mapel:"Desain dan Produksi Kriya", rumpun:"Seni, Pariwisata & Pekerjaan Sosial", prodiAcuan:"Desain", akademik:"Antropologi", disesuaikan:true, rekomendasi:["Kriya Tekstil","Seni Rupa"]},
+{no:10, mapel:"Desain Komunikasi Visual", rumpun:"Seni, Pariwisata & Pekerjaan Sosial", prodiAcuan:"Desain", akademik:"Antropologi", disesuaikan:true, rekomendasi:["Desain Komunikasi Visual","Desain Produk"]},
+{no:11, mapel:"Desain Pemodelan dan Informasi Bangunan", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Arsitektur", akademik:"Matematika Tingkat Lanjut", rekomendasi:["Teknik Sipil","Arsitektur"]},
+{no:12, mapel:"Kecantikan dan Spa", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Kesehatan", akademik:"Biologi", rekomendasi:["Tata Rias dan Kecantikan","Kesehatan Kulit"]},
+{no:13, mapel:"Kehutanan", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Kehutanan", akademik:"Biologi", rekomendasi:["Kehutanan","Konservasi Sumber Daya Hutan"]},
+{no:14, mapel:"Kimia Analisis", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Kimia", akademik:"Kimia", rekomendasi:["Teknik Kimia","Kimia","Teknologi Laboratorium"]},
+{no:15, mapel:"Konstruksi dan Perawatan Bangunan Sipil", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Teknik atau Rekayasa", akademik:"Fisika", rekomendasi:["Teknik Sipil","Manajemen Konstruksi"]},
+{no:16, mapel:"Kuliner", rumpun:"Seni, Pariwisata & Pekerjaan Sosial", prodiAcuan:"Teknologi Pangan/Hasil Pertanian-Peternakan-Perikanan", akademik:"Kimia", rekomendasi:["Tata Boga","Ilmu Gizi","Teknologi Pangan"]},
+{no:17, mapel:"Layanan Kesehatan", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Kesehatan", akademik:"Biologi", rekomendasi:["Keperawatan","Kesehatan Masyarakat"]},
+{no:18, mapel:"Manajemen Perkantoran dan Layanan Bisnis", rumpun:"Akuntansi, Bisnis, Manajemen & Ekonomi", prodiAcuan:"Administrasi Bisnis", akademik:"Ekonomi", rekomendasi:["Administrasi Bisnis","Manajemen"]},
+{no:19, mapel:"Nautika Kapal Niaga", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Transportasi", akademik:"Matematika Tingkat Lanjut", rekomendasi:["Nautika Pelayaran","Ilmu Kelautan"]},
+{no:20, mapel:"Nautika Kapal Penangkap Ikan", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Ilmu atau Sains Perikanan", akademik:"Biologi", rekomendasi:["Perikanan Tangkap","Nautika Pelayaran"]},
+{no:21, mapel:"Pekerjaan Sosial", rumpun:"Seni, Pariwisata & Pekerjaan Sosial", prodiAcuan:"Sosial", akademik:"Sosiologi", rekomendasi:["Ilmu Kesejahteraan Sosial","Psikologi"]},
+{no:22, mapel:"Pemasaran", rumpun:"Akuntansi, Bisnis, Manajemen & Ekonomi", prodiAcuan:"Bisnis", akademik:"Ekonomi", rekomendasi:["Manajemen Pemasaran","Bisnis Digital"]},
+{no:23, mapel:"Pengembangan Perangkat Lunak dan Gim", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Komputer", akademik:"Matematika Tingkat Lanjut", rekomendasi:["Ilmu Komputer/Informatika","Sistem Informasi"]},
+{no:24, mapel:"Perhotelan", rumpun:"Seni, Pariwisata & Pekerjaan Sosial", prodiAcuan:"Pariwisata", akademik:"Bahasa Inggris Tingkat Lanjut", rekomendasi:["Manajemen Perhotelan","Pariwisata"]},
+{no:25, mapel:"Produk atau Projek Kreatif dan Kewirausahaan", rumpun:"(semua rumpun)", prodiAcuan:"Bisnis", akademik:"Ekonomi", rekomendasi:["Kewirausahaan","Manajemen Bisnis"]},
+{no:26, mapel:"Seni Pertunjukan", rumpun:"Seni, Pariwisata & Pekerjaan Sosial", prodiAcuan:"Seni", akademik:"Antropologi", disesuaikan:true, rekomendasi:["Seni Tari","Seni Teater","Seni Musik"]},
+{no:27, mapel:"Seni Rupa", rumpun:"Seni, Pariwisata & Pekerjaan Sosial", prodiAcuan:"Seni", akademik:"Antropologi", disesuaikan:true, rekomendasi:["Seni Rupa Murni","Desain"]},
+{no:28, mapel:"Teknik Elektronika", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Teknik atau Rekayasa", akademik:"Fisika", rekomendasi:["Teknik Elektro","Teknik Elektronika"]},
+{no:29, mapel:"Teknik Energi Terbarukan", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Teknik atau Rekayasa", akademik:"Fisika", rekomendasi:["Teknik Elektro","Teknik Energi"]},
+{no:30, mapel:"Teknik Furnitur", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Teknik atau Rekayasa", akademik:"Fisika", rekomendasi:["Desain Produk","Teknik Industri"]},
+{no:31, mapel:"Teknik Geologi Pertambangan", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Ilmu atau Sains Kebumian", akademik:"Fisika", rekomendasi:["Teknik Pertambangan","Teknik Geologi"]},
+{no:32, mapel:"Teknik Geospasial", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Geografi/Sains Informasi Geografi", akademik:"Geografi", rekomendasi:["Teknik Geodesi","Perencanaan Wilayah dan Kota"]},
+{no:33, mapel:"Teknik Jaringan Komputer dan Telekomunikasi", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Komputer", akademik:"Matematika Tingkat Lanjut", rekomendasi:["Teknik Informatika","Teknik Telekomunikasi"]},
+{no:34, mapel:"Teknik Ketenagalistrikan", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Teknik atau Rekayasa", akademik:"Fisika", rekomendasi:["Teknik Elektro","Teknik Ketenagalistrikan"]},
+{no:35, mapel:"Teknik Kimia Industri", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Kimia", akademik:"Kimia", rekomendasi:["Teknik Kimia","Teknologi Kimia Industri"]},
+{no:36, mapel:"Teknik Konstruksi dan Perumahan", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Teknik atau Rekayasa", akademik:"Fisika", rekomendasi:["Teknik Sipil","Arsitektur"]},
+{no:37, mapel:"Teknik Konstruksi Kapal", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Teknik atau Rekayasa", akademik:"Fisika", rekomendasi:["Teknik Perkapalan","Teknik Material"]},
+{no:38, mapel:"Teknik Laboratorium Medik", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Kesehatan", akademik:"Biologi", rekomendasi:["Teknologi Laboratorium Medik","Kesehatan Masyarakat"]},
+{no:39, mapel:"Teknik Logistik", rumpun:"Akuntansi, Bisnis, Manajemen & Ekonomi", prodiAcuan:"Logistik", akademik:"Ekonomi", rekomendasi:["Manajemen Logistik","Teknik Industri"]},
+{no:40, mapel:"Teknik Mesin", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Teknik atau Rekayasa", akademik:"Fisika", rekomendasi:["Teknik Mesin","Teknik Industri"]},
+{no:41, mapel:"Teknik Otomotif", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Teknik atau Rekayasa", akademik:"Fisika", rekomendasi:["Teknik Mesin","Teknik Otomotif"]},
+{no:42, mapel:"Teknik Pengelasan dan Fabrikasi Logam", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Teknik atau Rekayasa", akademik:"Fisika", rekomendasi:["Teknik Mesin","Teknik Perkapalan"]},
+{no:43, mapel:"Teknik Perawatan Gedung", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Teknik atau Rekayasa", akademik:"Fisika", rekomendasi:["Teknik Sipil","Manajemen Fasilitas"]},
+{no:44, mapel:"Teknik Perminyakan", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Teknik atau Rekayasa", akademik:"Kimia", rekomendasi:["Teknik Perminyakan","Teknik Kimia"]},
+{no:45, mapel:"Teknik Pesawat Udara", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Teknik atau Rekayasa", akademik:"Fisika", rekomendasi:["Teknik Penerbangan/Dirgantara","Teknik Mesin"]},
+{no:46, mapel:"Teknik Tekstil", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Teknik atau Rekayasa", akademik:"Kimia", rekomendasi:["Teknik Tekstil","Teknologi Tekstil"]},
+{no:47, mapel:"Teknika Kapal Niaga", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Teknik atau Rekayasa", akademik:"Fisika", rekomendasi:["Teknika Pelayaran","Teknik Sistem Perkapalan"]},
+{no:48, mapel:"Teknika Kapal Penangkap Ikan", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Teknik atau Rekayasa", akademik:"Fisika", rekomendasi:["Perikanan Tangkap","Teknika Pelayaran"]},
+{no:49, mapel:"Teknologi Farmasi", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Ilmu Farmasi", akademik:"Kimia", rekomendasi:["Farmasi"]},
+{no:50, mapel:"Usaha Layanan Pariwisata", rumpun:"Seni, Pariwisata & Pekerjaan Sosial", prodiAcuan:"Pariwisata", akademik:"Bahasa Inggris Tingkat Lanjut", rekomendasi:["Pariwisata","Manajemen Perjalanan Wisata"]},
+{no:51, mapel:"Usaha Pertanian Terpadu", rumpun:"Teknik, Rekayasa & Kesehatan", prodiAcuan:"Ilmu dan Sains Pertanian", akademik:"Biologi", rekomendasi:["Agroteknologi","Agribisnis"]},
+];
+
+const RUMPUN_COLORS = {
+  "Teknik, Rekayasa & Kesehatan": {bg:"#DCEBE6", fg:"#2E6E62", dot:"#2E6E62"},
+  "Seni, Pariwisata & Pekerjaan Sosial": {bg:"#F3DAD4", fg:"#B24A3A", dot:"#B24A3A"},
+  "Akuntansi, Bisnis, Manajemen & Ekonomi": {bg:"#F4E3C4", fg:"#8A5D14", dot:"#C98A2C"},
+  "(semua rumpun)": {bg:"#E4E1F5", fg:"#5B4E9C", dot:"#5B4E9C"}
+};
+
+const grid = document.getElementById('grid');
+const emptyState = document.getElementById('emptyState');
+const searchInput = document.getElementById('searchInput');
+const countPill = document.getElementById('countPill');
+const chipRow = document.getElementById('chipRow');
+const backdrop = document.getElementById('backdrop');
+const sheet = document.getElementById('sheet');
+
+let activeRumpun = 'Semua';
+let query = '';
+
+const rumpunList = ['Semua', ...Array.from(new Set(DATA.map(d => d.rumpun)))];
+
+function renderChips(){
+  chipRow.innerHTML = '';
+  rumpunList.forEach(r => {
+    const chip = document.createElement('button');
+    chip.className = 'chip' + (activeRumpun === r ? ' active' : '');
+    chip.type = 'button';
+    if(r !== 'Semua'){
+      const c = RUMPUN_COLORS[r] || {dot:'#999'};
+      chip.innerHTML = `<span class="dot" style="background:${c.dot}"></span>${r}`;
+    } else {
+      chip.textContent = 'Semua rumpun';
+    }
+    chip.addEventListener('click', () => {
+      activeRumpun = r;
+      renderChips();
+      renderGrid();
+    });
+    chipRow.appendChild(chip);
+  });
+}
+
+function matches(item){
+  const q = query.trim().toLowerCase();
+  const inRumpun = activeRumpun === 'Semua' || item.rumpun === activeRumpun;
+  if(!inRumpun) return false;
+  if(!q) return true;
+  const haystack = [
+    item.mapel, item.rumpun, item.prodiAcuan, item.akademik, item.rekomendasi.join(' ')
+  ].join(' ').toLowerCase();
+  return haystack.includes(q);
+}
+
+function cardHTML(item){
+  const c = RUMPUN_COLORS[item.rumpun] || {bg:'#eee', fg:'#666'};
+  const rekPreview = item.rekomendasi.slice(0,2).join(', ') + (item.rekomendasi.length > 2 ? ', …' : '');
+  return `
+    <article class="card" tabindex="0" data-no="${item.no}" role="button" aria-label="Detail ${item.mapel}">
+      <div class="card-top">
+        <div class="no-badge">${String(item.no).padStart(2,'0')}</div>
+        <h3>${item.mapel}</h3>
+      </div>
+      <div class="card-tags">
+        <span class="mini-tag" style="background:${c.bg};color:${c.fg}">${item.rumpun}</span>
+      </div>
+      <div class="combo-line"><b>Contoh kombinasi selaras:</b> ${item.mapel} + ${item.akademik}</div>
+      ${item.disesuaikan ? '<div class="warn-badge">⚠ Pendukung disesuaikan</div>' : ''}
+      <div class="prodi-preview">🎓 ${rekPreview}</div>
+    </article>
+  `;
+}
+
+function renderGrid(){
+  const filtered = DATA.filter(matches);
+  countPill.textContent = `${filtered.length} mapel`;
+  if(filtered.length === 0){
+    grid.style.display = 'none';
+    emptyState.style.display = 'block';
+    return;
+  }
+  grid.style.display = 'grid';
+  emptyState.style.display = 'none';
+  grid.innerHTML = filtered.map(cardHTML).join('');
+  grid.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', () => openSheet(Number(card.dataset.no)));
+    card.addEventListener('keydown', e => {
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openSheet(Number(card.dataset.no)); }
+    });
+  });
+}
+
+function openSheet(no){
+  const item = DATA.find(d => d.no === no);
+  if(!item) return;
+  const c = RUMPUN_COLORS[item.rumpun] || {bg:'#eee', fg:'#666'};
+  sheet.innerHTML = `
+    <button class="sheet-close" aria-label="Tutup" id="sheetClose">✕</button>
+    <div style="clear:both;"></div>
+    <span class="mini-tag" style="background:${c.bg};color:${c.fg}">${item.rumpun}</span>
+    <h2>${item.mapel}</h2>
+    <div class="sub">Pilihan Vokasi/Kekhususan #${item.no} dari 51</div>
+
+    <div class="detail-row">
+      <div class="k">Kelompok Prodi Acuan (Kepmendikdasmen 102/M/2025)</div>
+      <div class="v">${item.prodiAcuan}</div>
+    </div>
+
+    <div class="detail-row">
+      <div class="k">Contoh kombinasi 2 mapel pilihan yang selaras (bukan wajib)</div>
+      <div class="combo-box"><b>${item.mapel}</b> &nbsp;+&nbsp; <b>${item.akademik}</b></div>
+      <div class="v" style="font-size:12.5px;color:#8A8266;margin-top:8px;">Siswa SMK bebas memilih 2 mapel akademik saja tanpa mapel vokasi. Jika memilih mapel vokasi, harus sesuai jurusan sendiri di sekolah.</div>
+      ${item.disesuaikan ? `<div class="warn-box"><b>⚠ Catatan penting:</b> Kepmendikdasmen 102/M/2025 sebenarnya menetapkan <b>Seni Budaya</b> sebagai mapel pendukung untuk kelompok prodi Seni/Desain. Tapi Seni Budaya <b>tidak termasuk</b> dalam 19 mata pelajaran pilihan akademik yang tersedia di TKA — sehingga tidak bisa benar-benar dipilih siswa. ${item.akademik} ditampilkan sebagai alternatif terdekat dari daftar TKA yang resmi, bukan mapel pendukung resmi versi Kepmen. Konsultasikan ke guru BK sebelum menetapkan pilihan.</div>` : ''}
+    </div>
+
+    <div class="detail-row">
+      <div class="k">Rekomendasi program studi kuliah</div>
+      <div class="prodi-chips">
+        ${item.rekomendasi.map(p => `<span class="prodi-chip">${p}</span>`).join('')}
+      </div>
+    </div>
+
+    <div class="detail-row" style="margin-bottom:0;">
+      <div class="k">Catatan</div>
+      <div class="v" style="font-size:13px;color:#8A8266;">Pilihan Akademik Pendukung di atas adalah saran, bukan aturan mutlak. Cocokkan kembali dengan program studi spesifik incaranmu di lampiran resmi Kepmendikdasmen 102/M/2025 atau laman SNPMB.</div>
+    </div>
+  `;
+  backdrop.classList.add('open');
+  document.getElementById('sheetClose').addEventListener('click', closeSheet);
+}
+
+function closeSheet(){
+  backdrop.classList.remove('open');
+}
+
+backdrop.addEventListener('click', e => {
+  if(e.target === backdrop) closeSheet();
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') closeSheet();
+});
+
+searchInput.addEventListener('input', e => {
+  query = e.target.value;
+  renderGrid();
+});
+
+renderChips();
+renderGrid();
+</script>
+</body>
+</html>
